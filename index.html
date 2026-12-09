@@ -557,6 +557,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function preview(cv){$('mimg').src=cv.toDataURL('image/png');$('modal').classList.add('on');$('mclose').focus()}
 async function save(fmt,btn){
   btn.disabled=true;
+  try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'save-'+fmt,title:fmt==='story'?'Saved story card':'Saved square card',event:true})}catch(e){}
   try{
     const cv=await drawCard(fmt);
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
@@ -592,5 +593,6 @@ run();
 if(document.fonts)document.fonts.ready.then(()=>paint());
 }
 </script>
+<script data-goatcounter="https://dannykorean.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
